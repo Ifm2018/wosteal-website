@@ -1,0 +1,21 @@
+/* Touch-only enhancements; preserve desktop appearance. */
+@media (hover:none) and (pointer:coarse) and (prefers-reduced-motion:no-preference){
+.hero.ws-touch{touch-action:pan-y pinch-zoom}
+.hero.ws-touch .hero-photo{transform:translate3d(var(--ws-bg-x,0px),var(--ws-bg-y,0px),0) scale(1.09);transition:transform .35s ease-out}
+.hero.ws-touch .hero-word span{animation:ws-metal 5s ease-in-out infinite;animation-delay:calc(var(--ws-i,0)*.18s)}
+.hero.ws-touch.ws-active .hero-word span{animation:none}
+@keyframes ws-metal{0%,55%,100%{filter:brightness(1)} 20%{filter:brightness(1.55)}}
+.ws-touch-light{position:absolute;left:0;top:0;width:180px;height:180px;margin:-90px 0 0 -90px;pointer-events:none;z-index:1;background:radial-gradient(circle,#ffac6440,transparent 70%);opacity:0;transform:translate3d(var(--ws-x,0px),var(--ws-y,0px),0);transition:opacity .5s;mix-blend-mode:screen}
+.ws-active .ws-touch-light{opacity:1}
+.ws-ripple{position:absolute;width:28px;height:28px;margin:-14px;border:1px solid #ffad6c99;border-radius:50%;pointer-events:none;z-index:1;animation:ws-ripple .7s ease-out forwards}
+@keyframes ws-ripple{to{transform:scale(7);opacity:0}}
+.hero.ws-touch .hero-machine{animation:ws-float 6s ease-in-out infinite alternate;transition:transform .25s ease-out}
+@keyframes ws-float{from{translate:0 0}to{translate:0 -6px}}
+.hero.ws-touch.ws-paused .hero-machine,.hero.ws-touch.ws-paused .hero-word span{animation-play-state:paused}
+.btn:active,.home-tile:active,.mobilebar button:active,.mobilebar a:active,.filter:active,.gallery-grid button:active{scale:.97;transition:scale .12s}
+.motion .reveal:not(.shown){clip-path:none;transform:translateY(18px)}
+.ws-photo-visible img{animation:ws-photo-in .85s ease-out both}
+@keyframes ws-photo-in{from{opacity:.65;scale:1.035}to{opacity:1;scale:1}}
+.ws-motion-toggle{position:absolute;right:12px;top:8px;z-index:4;background:#061a2c99;color:#fff;border:1px solid #ffffff66;border-radius:20px;padding:6px 12px;min-height:40px;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){.ws-touch-light,.ws-ripple,.ws-motion-toggle{display:none!important}.ws-touch .hero-photo{transform:none!important}}
